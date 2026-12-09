@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gemini cdk 3 months</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-soft: #faf9f7;
+      --border: #e7e5e0;
+      --border-strong: #d6d3cb;
+      --text: #111111;
+      --text-muted: #6b6863;
+      --obsidian: #141413;
+      --obsidian-hover: #262523;
+      --gold: #9a7432;
+      --gold-light: #f6efe2;
+      --gold-border: #e5d3b3;
+      --success: #166534;
+      --success-soft: #ecfdf3;
+      --success-border: #bbf7d0;
+      --danger: #991b1b;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --shadow-xl: 0 28px 70px rgba(17, 17, 17, 0.06), 0 4px 16px rgba(17, 17, 17, 0.03);
+      --shadow-sm: 0 8px 24px rgba(17, 17, 17, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(196, 160, 92, 0.09), transparent 45%),
+        radial-gradient(ellipse at 90% 100%, rgba(17, 17, 17, 0.04), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      padding: 40px 28px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    /* Top Luxury Header */
+    .top-header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 36px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #1b1a18, #0c0c0b);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #e6c98a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      box-shadow: 0 12px 26px rgba(17, 17, 17, 0.16);
+    }
+
+    .site-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.4px;
+      line-height: 1.15;
+    }
+
+    .site-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header-pill {
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .header-pill.gold {
+      background: var(--gold-light);
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+
+    .logout-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+      transition: all 0.2s;
+    }
+
+    .logout-btn:hover {
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* Authentication Card */
+    .auth-wrapper {
+      max-width: 500px;
+      margin: 48px auto;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 26px;
+    }
+
+    .auth-tab {
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .auth-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 4px 12px rgba(17, 17, 17, 0.06);
+    }
+
+    /* Main Split Layout */
+    .main-grid {
+      display: none;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .main-grid.visible {
+      display: grid;
+    }
+
+    @media (max-width: 940px) {
+      .main-grid.visible {
+        grid-template-columns: 1fr;
+      }
+      body {
+        padding: 20px 14px;
+      }
+      .top-header,
+      .panel {
+        padding: 24px;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 40px;
+      box-shadow: var(--shadow-xl);
+    }
+
+    .panel-header {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .panel-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .panel-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #292524;
+      margin-bottom: 8px;
+      letter-spacing: 0.15px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    input.mono-input {
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.8px;
+    }
+
+    input:focus,
+    textarea:focus {
+      background: var(--surface);
+      border-color: var(--obsidian);
+      box-shadow: 0 0 0 4px rgba(17, 17, 17, 0.05);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 116px;
+      line-height: 1.6;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 175px;
+      padding: 15px 24px;
+      border: none;
+      border-radius: 14px;
+      background: var(--obsidian);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 12px 26px rgba(17, 17, 17, 0.14);
+    }
+
+    .btn:hover {
+      background: var(--obsidian-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-soft);
+      border-color: var(--obsidian);
+    }
+
+    .alert {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      display: none;
+      line-height: 1.6;
+    }
+
+    .alert.error {
+      display: block;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .alert.success {
+      display: block;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    /* Sidebar Orders Panel */
+    .side-panel {
+      position: sticky;
+      top: 28px;
+    }
+
+    .empty-orders {
+      text-align: center;
+      padding: 48px 24px;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 20px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+
+    .empty-icon {
+      font-size: 28px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .empty-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .order-card {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      background: var(--surface-soft);
+      transition: all 0.25s;
+    }
+
+    .order-card.ready {
+      background: var(--surface);
+      border-color: var(--gold-border);
+      box-shadow: 0 12px 30px rgba(154, 116, 50, 0.09);
+    }
+
+    .order-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .order-key {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 8px;
+      color: var(--text);
+    }
+
+    .status-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .status-badge.pending {
+      background: var(--gold-light);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+
+    .status-badge.done {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .timer-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .timer-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .timer-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text);
+    }
+
+    .reply-box {
+      background: linear-gradient(135deg, #fdfbf7, #f8f3e8);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 18px;
+      color: #292524;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.75;
+      white-space: pre-line;
+    }
+
+    .reply-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .remove-order-btn {
+      margin-top: 12px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+
+    .remove-order-btn:hover {
+      color: var(--danger);
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-area">
+        <div class="brand-mark" id="brandInitial">A</div>
+        <div>
+          <h1 class="site-title" id="siteNameDisplay"></h1>
+          <p class="site-subtitle">Private Client Request Portal</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="header-pill gold" id="waitBadge">Response Window: 3 Hours</div>
+        <div class="header-pill" id="userEmailBadge" style="display: none;"></div>
+        <button type="button" class="logout-btn" id="logoutBtn">Sign Out</button>
+      </div>
+    </header>
+
+    <!-- Firebase Authentication Section -->
+    <div id="authSection" class="auth-wrapper">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="eyebrow">Member Access</div>
+          <h2 class="panel-title" id="authTitle">Welcome Back</h2>
+          <p class="panel-desc">Sign in with your account to submit a request and track your status.</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-mode="login">Sign In</button>
+          <button type="button" class="auth-tab" data-mode="register">Create Account</button>
+        </div>
+
+        <form id="authForm">
+          <div class="form-group">
+            <label for="authEmail">Email Address</label>
+            <input type="email" id="authEmail" placeholder="you@example.com" required autocomplete="email" />
+          </div>
+
+          <div class="form-group">
+            <label for="authPassword">Password</label>
+            <input type="password" id="authPassword" placeholder="Enter your password" minlength="6" required autocomplete="current-password" />
+          </div>
+
+          <button type="submit" class="btn" id="authSubmitBtn" style="width: 100%;">Sign In</button>
+        </form>
+
+        <div id="authAlert" class="alert"></div>
+      </div>
+    </div>
+
+    <!-- Main Workspace (Shown After Sign-In) -->
+    <div id="mainApp" class="main-grid">
+      <!-- Request Form -->
+      <section class="panel">
+        <div class="panel-header">
+          <div class="eyebrow">New Submission</div>
+          <h2 class="panel-title">Submit Your Request</h2>
+          <p class="panel-desc">Enter your access key and optional notes. Your active request will appear immediately in the side panel.</p>
+        </div>
+
+        <form id="requestForm">
+          <div class="form-group">
+            <label for="keyInput">Access Key</label>
+            <input type="text" id="keyInput" class="mono-input" placeholder="XXXX-XXXX-XXXX" required autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="notesInput">Request Details (Optional)</label>
+            <textarea id="notesInput" placeholder="Add any additional instructions or details for your order..."></textarea>
+          </div>
+
+          <div class="actions-row">
+            <button type="submit" class="btn" id="submitBtn">Submit Request</button>
+            <button type="button" class="btn btn-outline" id="checkStatusBtn">Track Existing Key</button>
+          </div>
+        </form>
+
+        <div id="alertBox" class="alert"></div>
+      </section>
+
+      <!-- Active Orders Sidebar -->
+      <aside class="panel side-panel">
+        <div class="panel-header">
+          <div class="eyebrow">Live Status</div>
+          <h2 class="panel-title">Your Requests</h2>
+          <p class="panel-desc">Track processing timers and receive your response automatically.</p>
+        </div>
+
+        <div id="ordersContainer"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script type="module">
+    // =========================================================================
+    // CUSTOMIZABLE SETTINGS — EDIT THESE VALUES
+    // =========================================================================
+    const SITE_NAME = "gemini cdk 3 months"; // <-- Your brand / site name shown at the top
+    const REPLY_MESSAGE = "the account is not elgibilty"; // <-- Message shown after 3 hours
+    const WAIT_HOURS = 3; // <-- Wait duration in hours
+    // =========================================================================
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    import { getDatabase, ref, get, push, set, update } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC-h6aexxjL_SHMtuZLzQZQ_vLWqXaCFTY",
+      authDomain: "kkimo-ea841.firebaseapp.com",
+      databaseURL: "https://kkimo-ea841-default-rtdb.firebaseio.com",
+      projectId: "kkimo-ea841",
+      storageBucket: "kkimo-ea841.firebasestorage.app",
+      messagingSenderId: "163831387189",
+      appId: "1:163831387189:web:9274e3c7c6d57ceb618d7c",
+      measurementId: "G-JLNE8BMLQS"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    getAnalytics(app);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    // Apply branding
+    document.getElementById("siteNameDisplay").textContent = SITE_NAME;
+    document.getElementById("brandInitial").textContent = SITE_NAME.trim().charAt(0).toUpperCase() || "A";
+    document.getElementById("waitBadge").textContent = `Response Window: ${WAIT_HOURS} Hours`;
+    document.title = `${SITE_NAME} — Client Portal`;
+
+    // Auth elements
+    const authSection = document.getElementById("authSection");
+    const mainApp = document.getElementById("mainApp");
+    const authForm = document.getElementById("authForm");
+    const authTitle = document.getElementById("authTitle");
+    const authEmail = document.getElementById("authEmail");
+    const authPassword = document.getElementById("authPassword");
+    const authSubmitBtn = document.getElementById("authSubmitBtn");
+    const authAlert = document.getElementById("authAlert");
+    const userEmailBadge = document.getElementById("userEmailBadge");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    // Request elements
+    const requestForm = document.getElementById("requestForm");
+    const keyInput = document.getElementById("keyInput");
+    const notesInput = document.getElementById("notesInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const checkStatusBtn = document.getElementById("checkStatusBtn");
+    const alertBox = document.getElementById("alertBox");
+    const ordersContainer = document.getElementById("ordersContainer");
+
+    let authMode = "login";
+    let currentUser = null;
+
+    function showBoxAlert(el, message, type = "error") {
+      el.textContent = message;
+      el.className = `alert ${type}`;
+    }
+
+    function hideBoxAlert(el) {
+      el.className = "alert";
+      el.textContent = "";
+    }
+
+    document.querySelectorAll(".auth-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".auth-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        authMode = tab.dataset.mode;
+        hideBoxAlert(authAlert);
+        if (authMode === "login") {
+          authTitle.textContent = "Welcome Back";
+          authSubmitBtn.textContent = "Sign In";
+          authPassword.setAttribute("autocomplete", "current-password");
+        } else {
+          authTitle.textContent = "Create Your Account";
+          authSubmitBtn.textContent = "Create Account";
+          authPassword.setAttribute("autocomplete", "new-password");
+        }
+      });
+    });
+
+    function mapAuthError(code) {
+      switch (code) {
+        case "auth/invalid-email":
+          return "Please enter a valid email address.";
+        case "auth/user-not-found":
+        case "auth/wrong-password":
+        case "auth/invalid-credential":
+          return "Invalid email or password.";
+        case "auth/email-already-in-use":
+          return "An account with this email already exists.";
+        case "auth/weak-password":
+          return "Password must be at least 6 characters.";
+        case "auth/operation-not-allowed":
+          return "Please enable Email/Password sign-in in Firebase Authentication settings.";
+        default:
+          return "Authentication failed. Please try again.";
+      }
+    }
+
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideBoxAlert(authAlert);
+
+      const email = authEmail.value.trim();
+      const password = authPassword.value;
+
+      authSubmitBtn.disabled = true;
+      authSubmitBtn.textContent = authMode === "login" ? "Signing in..." : "Creating account...";
+
+      try {
+        if (authMode === "login") {
+          await signInWithEmailAndPassword(auth, email, password);
+        } else {
+          await createUserWithEmailAndPassword(auth, email, password);
+        }
+        authForm.reset();
+      } catch (err) {
+        console.error(err);
+        showBoxAlert(authAlert, mapAuthError(err.code));
+      } finally {
+        authSubmitBtn.disabled = false;
+        authSubmitBtn.textContent = authMode === "login" ? "Sign In" : "Create Account";
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        authSection.style.display = "none";
+        mainApp.classList.add("visible");
+        userEmailBadge.textContent = user.email;
+        userEmailBadge.style.display = "inline-block";
+        logoutBtn.style.display = "inline-block";
+        renderOrders();
+      } else {
+        authSection.style.display = "block";
+        mainApp.classList.remove("visible");
+        userEmailBadge.style.display = "none";
+        logoutBtn.style.display = "none";
+      }
+    });
+
+    function getStorageKey() {
+      return currentUser ? `sidebar_orders_${currentUser.uid}` : "sidebar_orders_guest";
+    }
+
+    function loadSavedOrders() {
+      try {
+        const raw = localStorage.getItem(getStorageKey());
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveOrders(list) {
+      localStorage.setItem(getStorageKey(), JSON.stringify(list));
+    }
+
+    function addOrUpdateOrder(order) {
+      const orders = loadSavedOrders().filter((o) => o.key !== order.key);
+      orders.unshift(order);
+      saveOrders(orders);
+      renderOrders();
+    }
+
+    function removeOrder(key) {
+      const orders = loadSavedOrders().filter((o) => o.key !== key);
+      saveOrders(orders);
+      renderOrders();
+    }
+
+    function sanitizeKey(raw) {
+      return raw.trim().toUpperCase().replace(/[.#$[\]/]/g, "");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatRemaining(ms) {
+      const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+      const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
+      const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+      const seconds = String(totalSeconds % 60).padStart(2, "0");
+      return `${hours}:${minutes}:${seconds}`;
+    }
+
+    function renderOrders() {
+      if (!currentUser) return;
+      const orders = loadSavedOrders();
+      if (orders.length === 0) {
+        ordersContainer.innerHTML = `
+          <div class="empty-orders">
+            <div class="empty-icon">✦</div>
+            <div class="empty-title">No Active Requests</div>
+            <div style="font-size:13px;">Once submitted, your request and live countdown will appear here.</div>
+          </div>
+        `;
+        return;
+      }
+
+      const now = Date.now();
+      ordersContainer.innerHTML = `
+        <div class="orders-list">
+          ${orders
+            .map((order) => {
+              const remaining = order.replyAt - now;
+              const isReady = remaining <= 0;
+              return `
+                <div class="order-card ${isReady ? "ready" : ""}">
+                  <div class="order-top">
+                    <span class="order-key">${escapeHtml(order.key)}</span>
+                    <span class="status-badge ${isReady ? "done" : "pending"}">
+                      ${isReady ? "Completed" : "In Progress"}
+                    </span>
+                  </div>
+                  ${
+                    isReady
+                      ? `
+                        <div class="reply-box">
+                          <div class="reply-label">Official Response</div>
+                          <div>${escapeHtml(REPLY_MESSAGE)}</div>
+                        </div>
+                      `
+                      : `
+                        <div class="timer-box">
+                          <div class="timer-label">Time Remaining</div>
+                          <div class="timer-value">${formatRemaining(remaining)}</div>
+                        </div>
+                      `
+                  }
+                  <button type="button" class="remove-order-btn" data-remove-key="${escapeHtml(order.key)}">
+                    Dismiss from list
+                  </button>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+    }
+
+    ordersContainer.addEventListener("click", (e) => {
+      const key = e.target.dataset.removeKey;
+      if (key) removeOrder(key);
+    });
+
+    setInterval(renderOrders, 1000);
+
+    requestForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideBoxAlert(alertBox);
+
+      if (!currentUser) {
+        showBoxAlert(alertBox, "Please sign in first.");
+        return;
+      }
+
+      const key = sanitizeKey(keyInput.value);
+      const notes = notesInput.value.trim();
+
+      if (!key) {
+        showBoxAlert(alertBox, "Please enter a valid access key.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Verifying Key...";
+
+      try {
+        const keyRef = ref(db, `keys/${key}`);
+        const snapshot = await get(keyRef);
+
+        if (!snapshot.exists()) {
+          showBoxAlert(alertBox, "This access key is invalid or does not exist.");
+          return;
+        }
+
+        const keyData = snapshot.val();
+        if (keyData.used) {
+          showBoxAlert(alertBox, "This key has already been redeemed. Use 'Track Existing Key' to view its status.");
+          return;
+        }
+
+        const now = Date.now();
+        const replyAt = now + WAIT_HOURS * 60 * 60 * 1000;
+
+        const newReqRef = push(ref(db, "requests"));
+        await set(newReqRef, {
+          key: key,
+          uid: currentUser.uid,
+          accountInfo: currentUser.email,
+          notes: notes,
+          createdAt: now,
+          replyAt: replyAt
+        });
+
+        await update(keyRef, {
+          used: true,
+          usedAt: now,
+          requestId: newReqRef.key,
+          replyAt: replyAt
+        });
+
+        addOrUpdateOrder({
+          key: key,
+          createdAt: now,
+          replyAt: replyAt
+        });
+
+        requestForm.reset();
+        showBoxAlert(alertBox, "Request submitted successfully. Track its progress in the side panel.", "success");
+      } catch (err) {
+        console.error(err);
+        showBoxAlert(alertBox, "Database connection error. Please check your Firebase Realtime Database rules.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Request";
+      }
+    });
+
+    checkStatusBtn.addEventListener("click", async () => {
+      hideBoxAlert(alertBox);
+      const key = sanitizeKey(keyInput.value);
+      if (!key) {
+        showBoxAlert(alertBox, "Enter your key first to check its status.");
+        return;
+      }
+
+      checkStatusBtn.disabled = true;
+      checkStatusBtn.textContent = "Checking...";
+
+      try {
+        const snapshot = await get(ref(db, `keys/${key}`));
+        if (!snapshot.exists()) {
+          showBoxAlert(alertBox, "Access key not found.");
+          return;
+        }
+
+        const keyData = snapshot.val();
+        if (!keyData.used || !keyData.replyAt) {
+          showBoxAlert(alertBox, "This key has not been used yet. Submit it to create a new request.");
+          return;
+        }
+
+        addOrUpdateOrder({
+          key: key,
+          createdAt: keyData.usedAt || Date.now(),
+          replyAt: keyData.replyAt
+        });
+
+        showBoxAlert(alertBox, "Request status added to your side panel.", "success");
+      } catch (err) {
+        console.error(err);
+        showBoxAlert(alertBox, "Unable to retrieve request status.");
+      } finally {
+        checkStatusBtn.disabled = false;
+        checkStatusBtn.textContent = "Track Existing Key";
+      }
+    });
+  </script>
+</body>
+</html>
